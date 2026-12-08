@@ -76,3 +76,9 @@ localização, contato e contadores (2 sistemas, 7 anos, 100% stack próprio; "8
 - Tela de entrada com spinner branco (~1 s). Logo 3D no hero (`js/vendor/model-viewer.min.js`), com versão leve (PNG girando) em aparelhos fracos.
 - Fontes hospedadas em `assets/fonts/` (não dependem mais do Google Fonts).
 - Prompts do Gemini para as imagens de serviços: `prompts-gemini-servicos.md`.
+
+## Camada cinematográfica (css/cinema.css + js/cinema.js)
+Grão de filme, correção teal/laranja, vinheta, poeira de luz, letterbox, contagem regressiva no preloader,
+cartões de capítulo por seção, timecode ligado ao scroll, flare no hero, cortinas/foco nas imagens,
+visor de câmera nos projetos, botões magnéticos e tilt 3D. Para desligar tudo: remova as 2 linhas
+`cinema.css` / `cinema.js` do `index.html` (e volte `2300` para `1000` no `main.js`, tempo do preloader).
