@@ -1,0 +1,83 @@
+/* =========================================================
+   Camada cinematográfica · grão, letterbox, capítulos, timecode
+   Tudo aqui é overlay (pointer-events:none): remover este arquivo
+   e o cinema.js devolve o site ao estado anterior.
+   ========================================================= */
+:root{ --gold:#f0c987; --amber:#ff9a3c; --teal:#1fb7c9; --lb:5.2vh; }
+
+.cin-grain,.cin-grade,.cin-vignette,.cin-dust,.cin-spot,.cin-leak,.cin-bar{position:fixed;pointer-events:none}
+
+/* grão de filme (frames trocados por JS) */
+.cin-grain{inset:-10%;z-index:260;opacity:.08;mix-blend-mode:overlay;background-size:180px 180px}
+/* correção de cor teal/laranja + vinheta que respira */
+.cin-grade{inset:0;z-index:255;mix-blend-mode:soft-light;opacity:.55;
+  background:linear-gradient(180deg,rgba(31,183,201,.28),transparent 42%,rgba(255,154,60,.26))}
+.cin-vignette{inset:0;z-index:258;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(0,0,0,.62) 100%);animation:cinBreath 7s ease-in-out infinite}
+@keyframes cinBreath{0%,100%{opacity:.85}50%{opacity:1}}
+.cin-dust{inset:0;z-index:257;width:100%;height:100%}
+/* luz do projetor segue o mouse */
+.cin-spot{inset:0;z-index:256;mix-blend-mode:soft-light;opacity:.9;
+  background:radial-gradient(420px 420px at var(--sx,50%) var(--sy,40%),rgba(255,214,150,.30),transparent 70%)}
+/* vazamento de luz nos "cortes" entre capítulos */
+.cin-leak{top:0;bottom:0;left:-40%;width:60%;z-index:259;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(100deg,transparent,rgba(255,140,50,.55) 40%,rgba(255,220,150,.75) 52%,rgba(31,183,201,.35) 66%,transparent)}
+/* letterbox */
+.cin-bar{left:0;right:0;height:var(--lb);background:#000;z-index:200}
+.cin-bar.t{top:0}.cin-bar.b{bottom:0}
+
+/* cartão de capítulo */
+.cin-chapter{position:fixed;inset:0;z-index:420;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;opacity:0;visibility:hidden;text-align:center}
+.cin-ch-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;padding-left:.5em}
+.cin-ch-num{font-weight:300;font-size:clamp(90px,19vw,260px);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(240,201,135,.75);text-shadow:0 0 60px rgba(255,154,60,.35)}
+.cin-ch-title{font-weight:600;font-size:clamp(26px,4.4vw,64px);letter-spacing:-.02em;color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.cin-ch-rule{width:min(320px,50vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center}
+.cin-ch-shade{position:fixed;inset:0;z-index:419;background:radial-gradient(ellipse at center,rgba(0,0,0,.72),rgba(0,0,0,.35) 70%);opacity:0;visibility:hidden;pointer-events:none}
+
+/* timecode */
+.cin-tc{position:fixed;left:var(--pad);bottom:calc(var(--lb) + 14px);z-index:310;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;pointer-events:none;mix-blend-mode:difference}
+.cin-tc i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:cinRec 1.4s steps(2,jump-none) infinite}
+@keyframes cinRec{50%{opacity:.15}}
+.cin-tc b{font-weight:500;color:var(--gold);margin-left:6px}
+.cin-prog{position:fixed;left:0;bottom:0;height:2px;width:100%;z-index:310;background:linear-gradient(90deg,var(--teal),var(--gold),var(--amber));transform-origin:left;transform:scaleX(0);pointer-events:none}
+
+/* contagem regressiva do preloader */
+#preloader .cin-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#preloader .cin-count span{position:absolute;font-weight:300;font-size:min(62vw,520px);line-height:1;color:rgba(255,255,255,.07);opacity:0}
+#preloader .cin-cross::before,#preloader .cin-cross::after{content:'';position:absolute;background:rgba(240,201,135,.35)}
+#preloader .cin-cross::before{left:0;right:0;top:50%;height:1px}
+#preloader .cin-cross::after{top:0;bottom:0;left:50%;width:1px}
+#preloader .cin-cross{position:absolute;inset:0;pointer-events:none}
+#preloader .cin-ring{position:absolute;width:min(70vw,420px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(240,201,135,.4);pointer-events:none}
+#preloader .cin-sweep{position:absolute;width:min(70vw,420px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(240,201,135,.28),transparent 25%);mask:radial-gradient(circle,transparent 0 0,#000 0);animation:cinSweep .73s linear infinite}
+@keyframes cinSweep{to{transform:rotate(360deg)}}
+
+/* moldura de visor nas capas dos projetos */
+.project-card-image{position:relative;--vf:0}
+.project-card-image::after{content:'';position:absolute;inset:calc(26px - 12px*var(--vf));opacity:var(--vf);pointer-events:none;z-index:3;
+  --c:rgba(240,201,135,.9);
+  background:
+   linear-gradient(var(--c),var(--c)) top left/22px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) top left/1.5px 22px no-repeat,
+   linear-gradient(var(--c),var(--c)) top right/22px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) top right/1.5px 22px no-repeat,
+   linear-gradient(var(--c),var(--c)) bottom left/22px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/1.5px 22px no-repeat,
+   linear-gradient(var(--c),var(--c)) bottom right/22px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/1.5px 22px no-repeat}
+
+/* flare anamórfico do hero */
+.cin-flare{position:absolute;left:0;top:46%;width:100%;height:2px;z-index:3;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent,rgba(59,130,255,.0) 10%,rgba(120,180,255,.95) 50%,rgba(59,130,255,0) 90%,transparent);
+  box-shadow:0 0 34px 6px rgba(59,130,255,.55),0 0 120px 24px rgba(31,183,201,.25)}
+
+.cin-mag{will-change:transform}
+.cin-tilt{transform-style:preserve-3d;will-change:transform}
+.big-ticker,.stack-word{will-change:transform}
+
+/* celular / pouca potência: sem blend modes pesados */
+@media (max-width:900px),(hover:none){
+  :root{--lb:3.2vh}
+  .cin-grade,.cin-spot{display:none}
+  .cin-grain{mix-blend-mode:normal;opacity:.06}
+  .cin-tc{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .cin-vignette,.cin-tc i{animation:none}.cin-dust,.cin-spot,.cin-leak{display:none}
+}
