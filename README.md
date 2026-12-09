@@ -77,8 +77,5 @@ localização, contato e contadores (2 sistemas, 7 anos, 100% stack próprio; "8
 - Fontes hospedadas em `assets/fonts/` (não dependem mais do Google Fonts).
 - Prompts do Gemini para as imagens de serviços: `prompts-gemini-servicos.md`.
 
-## Camada cinematográfica (css/cinema.css + js/cinema.js)
-Grão de filme, correção teal/laranja, vinheta, poeira de luz, letterbox, contagem regressiva no preloader,
-cartões de capítulo por seção, timecode ligado ao scroll, flare no hero, cortinas/foco nas imagens,
-visor de câmera nos projetos, botões magnéticos e tilt 3D. Para desligar tudo: remova as 2 linhas
-`cinema.css` / `cinema.js` do `index.html` (e volte `2300` para `1000` no `main.js`, tempo do preloader).
+## Animações extras (js/motion.js)
+Só transform/opacity, desktop ganha magnético, tilt e parallax; celular recebe só entradas simples. Para desligar, remova a linha `motion.js` do `index.html`.
