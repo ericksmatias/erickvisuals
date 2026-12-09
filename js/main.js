@@ -171,7 +171,7 @@
   var pl = $('#preloader'), plT0 = performance.now(), started = false;
   function startSite() {
     if (started) return; started = true;
-    var wait = Math.max(0, 2300 - (performance.now() - plT0));
+    var wait = Math.max(0, 1000 - (performance.now() - plT0));
     setTimeout(function () {
       if (pl) gsap.to(pl, { autoAlpha: 0, duration: .45, ease: 'power2.out', onComplete: function () { pl.remove(); } });
       heroIntro();
